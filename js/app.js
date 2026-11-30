@@ -112,7 +112,7 @@ const LIVELLI_PRODOTTO = ["pieno", "metà", "quasi finito", "finito"];
 /* Un prodotto finito senza confezioni di scorta sparisce dallo scaffale: resta solo nella lista della spesa, e torna quando lo compri. */
 const sulloScaffale = p => !(p.livello === "finito" && !((p.scorta || 0) > 0));
 const XP_SOGLIE = [0, 200, 450, 750, 1100, 1500, 2000];
-const VERSIONE_APP = "3.45.2-prova";
+const VERSIONE_APP = "3.45.3-prova";
 const LV_ACC = 3; /* dal livello 3 il primo accessorio per animali è un regalo; gli altri si comprano */
 const PREZZO_ACC = { collare: 30, fiocco: 30, campanellino: 30, sciarpa: 40, medaglione: 40, occhiali: 40, strega: 50, corona: 60 };
 const LV_ANIMALE = 2; /* dal livello 2 il primo animale è un regalo; gli altri si comprano con le monete */
@@ -2095,7 +2095,7 @@ function scelteDimora() {
 /* ---------- Notifiche (Web Push, anche ad app chiusa) ----------
    Ogni telefono salva in Supabase (collezione "push") il suo indirizzo di notifica e le sue scelte; una funzione sul server
    (supabase/notifiche) le controlla ogni pochi minuti e manda a ciascun eroe solo le sue. Le scelte sono per telefono. */
-const VAPID_PUB = "BIuHiP8_R3eUQhsJTrDZV81KFqWMV6CvM85s-EqQd6ss5iA-vIQod2KL63nd2mdt51gdQa1N-zP3l3KDvQx7tk0";
+const VAPID_PUB = "BMm7Txjym1h79uE6InPuZA9RdMz5aXxKflDLl0uJo_LxYzYYzI1v93e289MYo7yUKPvwM06uP48AiS4rj5DjUg4";
 const PUSH_BASE = { on: false, missione: { on: true, ora: "09:00" }, scadenza: { on: true, ora: "18:00" }, mosse: true,
   sfide: { proposta: true, risposta: true, ultimo: true, esito: true }, silenzio: { on: true, da: "22:30", a: "07:30" } };
 const pushPossibile = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
