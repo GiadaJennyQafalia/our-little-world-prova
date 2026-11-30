@@ -1,13 +1,13 @@
 /* Our little world · service worker
    Tiene in cache la "scocca" dell'app così si apre subito; i dati arrivano sempre freschi da Supabase. */
-const VERSIONE = "olw-v3.44.1";
+const VERSIONE = "prova-v3.44.1";
 const SCOCCA = ["./", "index.html", "css/style.css", "js/store.js", "js/sprite.js", "js/csv.js", "js/ampolle.js", "js/app.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "img/castello.webp", "img/porta.png", "img/porta-sporco1.png", "img/porta-sporco2.png", "img/porta-sporco3.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(SCOCCA)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSIONE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("prova-") && k !== VERSIONE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
